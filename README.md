@@ -6,7 +6,7 @@
 
 A native Mac widget with a glass lever, six fan settings, and an automatic return to macOS cooling. No Dock icon. No control window. Just the lever.
 
-[**Download for Mac →**](https://github.com/StoneHub/fan-lever/releases/tag/v0.1.0-preview.1) · [Monroe’s website](https://monroes.space) · [MIT](LICENSE)
+[**Download for Mac →**](https://github.com/StoneHub/fan-lever/releases/tag/v0.1.0-preview.1) · [Monroe’s website](https://monroes.tech) · [MIT](LICENSE)
 
 **Apple Silicon · macOS 26+ · Tested on an M5 Pro MacBook Pro.** Other Macs are unverified and may reject fan control. The current download is a development-signed, unnotarized preview; [first-open instructions](docs/INSTALL.md#first-open).
 
@@ -40,4 +40,4 @@ RPM readings are sampled, so they can lag behind a click. The helper enforces th
 - [Verification & known issues](STATUS.md) — the widget gallery may show a placeholder icon.
 - [Dependency notices & artwork provenance](THIRD_PARTY_NOTICES.md)
 
-Made by [Monroe Stone](https://monroes.space). [More projects on GitHub](https://github.com/StoneHub).
+Made by [Monroe Stone](https://monroes.tech). [More projects on GitHub](https://github.com/StoneHub).
