@@ -52,7 +52,7 @@ for binary in "$app_path" "$app_path/Contents/PlugIns/FanLeverWidget.appex" "$ap
 done
 python3 "$repo_dir/scripts/check-app-intents.py" "$app_path"
 symbols="$(nm -gj "$app_path/Contents/MacOS/Fan Lever")"
-if /usr/bin/grep -Eq 'FeedbackSession|FeedbackWindowBridge|FeedbackRecord|FanControlView|FanLeverApp' <<< "$symbols"; then
+if /usr/bin/grep -Eq 'FanControlView|FanLeverApp' <<< "$symbols"; then
   echo "Development-only implementation found in Release executable" >&2
   exit 1
 fi

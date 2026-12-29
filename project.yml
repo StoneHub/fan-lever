@@ -13,9 +13,6 @@ settings:
     MARKETING_VERSION: 0.1.0
     CURRENT_PROJECT_VERSION: 8
     ARCHS: arm64
-packages:
-  DevFeedback:
-    path: Vendor/DevFeedback
 targets:
   FanLever:
     type: application
@@ -25,7 +22,6 @@ targets:
       - target: FanLeverWidget
       - target: FanLeverHelper
         embed: false
-      - package: DevFeedback
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: space.monroe.FanLever

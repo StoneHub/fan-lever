@@ -2,9 +2,6 @@ import SwiftUI
 #if DEBUG
 import ServiceManagement
 import WidgetKit
-#if DEBUG
-import DevFeedback
-#endif
 
 
 
@@ -61,8 +58,8 @@ struct FanControlView: View {
             HStack(spacing: 12) {
                 Image(systemName: "fanblades.fill").font(.system(size: 28)).foregroundStyle(.secondary)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("Fan Lever").font(.title2.weight(.semibold)).feedbackTarget("header.title", label: "App title")
-                    Text("A little more breeze.").foregroundStyle(.secondary).feedbackTarget("header.subtitle", label: "App subtitle")
+                    Text("Fan Lever").font(.title2.weight(.semibold))
+                    Text("A little more breeze.").foregroundStyle(.secondary)
                 }
                 Spacer()
                 if model.busy { ProgressView().controlSize(.small) }
@@ -76,49 +73,42 @@ struct FanControlView: View {
                     .help(setting.description)
                     .accessibilityLabel(setting.description)
                     .accessibilityAddTraits(model.snapshot.selected == setting ? .isSelected : [])
-                    .feedbackTarget("lever.notch.\(setting.rawValue)", label: "Fan notch")
                 }
-                .feedbackTarget("lever.track", label: "Fan lever")
-                FanRPMView(snapshot: model.snapshot).feedbackTarget("telemetry.rpm", label: "Measured fan RPM")
+                FanRPMView(snapshot: model.snapshot)
                 Text(model.snapshot.status).font(.callout).foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true).feedbackTarget("telemetry.status", label: "Controller status")
+                    .fixedSize(horizontal: false, vertical: true)
                 if let expires = model.snapshot.expires {
                     HStack { Text("Returns to Auto in"); Text(expires, style: .timer) }.font(.caption).foregroundStyle(.secondary)
-                        .feedbackTarget("telemetry.expiry", label: "Automatic cooling countdown")
                 }
             }
             .padding(20).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 22))
             if !model.snapshot.connected {
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("Enable fan control").font(.headline).feedbackTarget("setup.title", label: "Setup heading")
+                    Text("Enable fan control").font(.headline)
                     Text("macOS needs your approval for the Fan Lever helper to change fan speed. It accepts only these six settings, stays within each fan’s reported limits, and returns manual settings to Auto after 30 minutes.")
                         .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-                        .feedbackTarget("setup.explanation", label: "Fan helper explanation")
                     HStack {
                         Button(model.serviceStatus == .requiresApproval ? "Open System Settings" : "Enable Fan Control") {
                             if model.serviceStatus == .requiresApproval { SMAppService.openSystemSettingsLoginItems() }
                             else { Task { await model.enable() } }
-                        }.buttonStyle(.glassProminent).feedbackTarget("setup.enable", label: "Enable fan control")
-                        Button("Check Again") { Task { await model.refresh() } }.feedbackTarget("setup.refresh", label: "Check helper status")
+                        }.buttonStyle(.glassProminent)
+                        Button("Check Again") { Task { await model.refresh() } }
                     }
                 }
             }
             if let error = model.setupError { Text(error).font(.callout).foregroundStyle(.red).textSelection(.enabled) }
             VStack(alignment: .leading, spacing: 8) {
-                Text("Add it to your desktop").font(.headline).feedbackTarget("widget.title", label: "Widget setup heading")
+                Text("Add it to your desktop").font(.headline)
                 Text("Control-click the desktop → Edit Widgets → Fan Lever. Choose the small or medium lever. Its glass appearance follows your macOS widget style.")
                     .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-                    .feedbackTarget("widget.instructions", label: "Widget setup instructions")
                 Text("1 · 40%    2 · 55%    3 · 70%    4 · 85%    Max · 100%")
                     .font(.system(size: 11, design: .monospaced)).foregroundStyle(.secondary)
-                    .feedbackTarget("widget.speeds", label: "Notch speed mapping")
             }
             HStack {
                 Text("Auto lets macOS manage cooling.").font(.caption).foregroundStyle(.secondary)
                 Spacer()
                 if model.snapshot.connected {
                     Button("Disable Helper") { Task { await model.disable() } }.font(.caption)
-                        .feedbackTarget("setup.disable", label: "Disable fan helper")
                 }
             }
         }
@@ -135,25 +125,10 @@ struct FanControlView: View {
 struct FanLeverApp: App {
     var body: some Scene {
         Window("Fan Lever", id: "main") {
-            #if DEBUG
-            FanControlView().feedbackOverlay(appID: "space.monroe.FanLever", screen: "control")
-            #else
             FanControlView()
-            #endif
         }
         .windowResizability(.contentSize)
-        #if DEBUG
-        .commands {
-            FeedbackCommands()
-        }
-        #endif
     }
 }
-
-#if !DEBUG
-extension View {
-    func feedbackTarget(_ id: @autoclosure () -> String, label: @autoclosure () -> String) -> some View { self }
-}
-#endif
 
 #endif // Development-only companion preview.

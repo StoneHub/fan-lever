@@ -15,7 +15,7 @@ Earlier hardware acceptance on an M5 Pro MacBook Pro running macOS 27.2 verified
 - A real five-minute battery lease returned both fans to automatic control at expiry.
 - A real widget Max click set both targets to the reported 7,826 RPM limit; both fans reached approximately that speed and were subsequently returned to Auto.
 - Earlier Release and Debug builds and 13 controller tests passed. The current Release build passes 19 controller tests and the expanded App Intent metadata check.
-- Release excludes the development feedback implementation and control-window UI.
+- Release excludes the development-only control-window UI.
 
 Widget RPM values are sampled and subject to macOS refresh budgets. The helper enforces deadlines independently of widget refreshes.
 
