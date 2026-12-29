@@ -28,13 +28,13 @@ scripts/package-release.sh \
   build/distribution 0.1.0-preview.1 --preview
 ```
 
-This validates the signatures, signing-team consistency, App Intent metadata, and absence of development feedback/control-window implementation before creating a DMG, ZIP, and checksums. The DMG contains the app, an Applications shortcut, and install instructions. It does not register a helper or change hardware settings.
+This validates the signatures, signing-team consistency, App Intent metadata, and absence of the development-only control window before creating a DMG, ZIP, and checksums. The DMG contains the app, an Applications shortcut, and install instructions. It does not register a helper or change hardware settings.
 
 An unnotarized preview requires a per-app Gatekeeper exception; packaging does not make it a notarized release. For a normal public release, sign **all three targets with your own Developer ID Application identity**, notarize the package, staple the ticket, and verify Gatekeeper acceptance. [Apple’s distribution guidance](https://developer.apple.com/developer-id/) and [notarization requirements](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution).
 
 ## Development preview
 
-Debug builds include DevFeedback at the revision in [PROVENANCE.md](../Vendor/DevFeedback/PROVENANCE.md). Launch a Debug build with `--preview` to open the development-only companion window. Release excludes that window and the feedback implementation; harmless no-op package APIs can remain linked.
+Launch a Debug build with `--preview` to open the development-only companion window. Release excludes that window.
 
 Render the actual SwiftUI widget content with sample readings:
 
